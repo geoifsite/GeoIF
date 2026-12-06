@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Tokens de tema (valores RGB sem vírgula) ---------- */
+:root {
+  --bg: 246 242 234;        /* arenito claro */
+  --surface: 251 250 247;   /* branco cristalino */
+  --raised: 239 233 221;
+  --line: 217 209 194;
+  --ink: 27 31 34;
+  --soft: 74 82 88;
+  --accent: 47 94 76;       /* verde mineral */
+  --accent-ink: 251 250 247;
+  --warm: 143 78 38;        /* cobre */
+  --shadow: 20 24 26;
+  color-scheme: light;
+}
+.dark {
+  --bg: 15 18 20;           /* preto mineral */
+  --surface: 23 28 31;
+  --raised: 30 36 39;
+  --line: 44 52 56;
+  --ink: 236 232 223;
+  --soft: 169 176 180;
+  --accent: 127 192 162;
+  --accent-ink: 15 18 20;
+  --warm: 212 154 106;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+  ::selection { @apply bg-accent/30; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-14 sm:py-20; }
+  .eyebrow { @apply font-mono text-xs font-medium uppercase tracking-[0.18em] text-warm; }
+
+  .card {
+    @apply rounded-xl border border-line bg-surface shadow-card transition duration-300;
+  }
+  .card-hover { @apply hover:-translate-y-0.5 hover:shadow-lift hover:border-accent/50; }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold
+           transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-accent text-accent-ink hover:brightness-110; }
+  .btn-secondary { @apply border border-line bg-surface text-ink hover:border-accent hover:text-accent; }
+  .btn-ghost { @apply text-soft hover:bg-raised hover:text-ink; }
+
+  .input {
+    @apply min-h-[44px] w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink
+           placeholder:text-soft/70 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
+  }
+  .input-erro { @apply border-red-600 focus:border-red-600 focus:ring-red-600/30; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .chip { @apply inline-flex items-center rounded-full border border-line bg-raised px-2.5 py-0.5 text-xs font-medium text-soft; }
+}
+
+/* ---------- Animações ---------- */
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes brilho {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.page-enter { animation: entrada 0.4s ease-out both; }
+.skeleton { @apply rounded-lg bg-raised; animation: brilho 1.6s ease-in-out infinite; }
+
+/* Posiciona o VLibras com segurança em telas pequenas */
+[vw].enabled { z-index: 60; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
