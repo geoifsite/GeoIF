@@ -6,9 +6,9 @@ import PlaceholderSection from '../components/PlaceholderSection';
 // Para trocar uma imagem, salve o arquivo com o mesmo nome (ou altere o caminho aqui).
 // Para adicionar mais fotos, acrescente itens à lista. Se o arquivo não existir, aparece um espaço reservado.
 const GALERIA = [
-  { src: '/public/images/projeto/fag.jpg', alt: 'Fotografia 1 da galeria do projeto GeoIF' },
-  { src: '/public/images/projeto/guima.jpg', alt: 'Fotografia 2 da galeria do projeto GeoIF' },
-  { src: '/public/images/images/projeto/paschoal.jpg', alt: 'Fotografia 3 da galeria do projeto GeoIF' },
+  { src: '/images/projeto/fag.jpg', alt: 'Fotografia 1 da galeria do projeto GeoIF' },
+  { src: '/images/projeto/guima.jpg', alt: 'Fotografia 2 da galeria do projeto GeoIF' },
+  { src: '/images/images/projeto/paschoal.jpg', alt: 'Fotografia 3 da galeria do projeto GeoIF' },
 ];
 
 const TEXTOS = {
