@@ -2,11 +2,12 @@
 const pool = require('../config/database');
 
 // Lista branca de colunas de ordenação: o valor do usuário nunca vai direto ao SQL.
+// "recentes" usa o id (maior id = amostra cadastrada mais recentemente).
 const ORDENACAO = {
   nome: 'LOWER(nome_amostra)',
   familia: 'LOWER(familia)',
   dureza: 'dureza',
-  recentes: 'criado_em',
+  recentes: 'id',
 };
 
 const COLUNAS = [
@@ -64,8 +65,7 @@ async function listarFamilias() {
 async function estatisticas() {
   const { rows } = await pool.query(
     `SELECT COUNT(*)::int AS total_amostras,
-            COUNT(DISTINCT familia)::int AS total_familias,
-            MAX(criado_em) AS ultima_atualizacao
+            COUNT(DISTINCT familia)::int AS total_familias
      FROM amostras_minerais`,
   );
   return rows[0];

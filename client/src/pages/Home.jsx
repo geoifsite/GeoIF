@@ -28,7 +28,6 @@ const RECURSOS = [
 export default function Home() {
   const navigate = useNavigate();
   const [busca, setBusca] = useState('');
-  const recentes = useAsync((signal) => api.listarAmostras({ limite: 3, ordenar: 'recentes', ordem: 'desc' }, signal), []);
   const stats = useAsync((signal) => api.estatisticas(signal), []);
 
   const pesquisar = (e) => {
@@ -98,27 +97,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Amostras recentes */}
-      <section className="section border-y border-line bg-surface/60" aria-labelledby="recentes-titulo">
-        <div className="container-page">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">Acervo</p>
-              <h2 id="recentes-titulo" className="mt-3 text-3xl font-semibold sm:text-4xl">Cadastradas recentemente</h2>
-            </div>
-            <Link to="/acervo" className="btn btn-secondary">Ver acervo completo <ArrowRight size={16} aria-hidden="true" /></Link>
-          </div>
-          {recentes.carregando && <SampleGridSkeleton quantidade={3} />}
-          {recentes.erro && <p role="alert" className="text-soft">Não foi possível carregar as amostras agora. <button type="button" onClick={recentes.recarregar} className="font-semibold text-accent underline">Tentar novamente</button></p>}
-          {recentes.dados && recentes.dados.dados.length === 0 && <p className="text-soft">Ainda não há amostras cadastradas no acervo.</p>}
-          {recentes.dados && recentes.dados.dados.length > 0 && (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {recentes.dados.dados.map((a) => <SampleCard key={a.id} amostra={a} />)}
-            </div>
-          )}
-        </div>
-      </section>
-
+      
       {/* Informações do acervo */}
       <section className="section" aria-labelledby="numeros-titulo">
         <div className="container-page">

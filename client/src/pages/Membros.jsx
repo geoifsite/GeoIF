@@ -41,7 +41,6 @@ export default function Membros() {
       <SEO titulo="Membros" descricao="Conheça os integrantes do projeto GeoIF, de Geociências do Instituto Federal do Paraná." />
       <PageHeader eyebrow="Equipe" titulo="Membros do projeto" descricao="As pessoas que constroem o GeoIF." />
       <div className="container-page py-14">
-        {vazio && <p className="mb-8 text-soft">A apresentação da equipe estará disponível em breve.</p>}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {vazio ? [0, 1, 2].map((i) => <CartaoMembro key={i} />) : MEMBROS.map((m) => <CartaoMembro key={m.nome} membro={m} />)}
         </div>
