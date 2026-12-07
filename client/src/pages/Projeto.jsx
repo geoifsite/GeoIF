@@ -8,7 +8,7 @@ import PlaceholderSection from '../components/PlaceholderSection';
 const GALERIA = [
   { src: '/images/projeto/fag.jpg', alt: 'Fotografia 1 da galeria do projeto GeoIF' },
   { src: '/images/projeto/guima.jpg', alt: 'Fotografia 2 da galeria do projeto GeoIF' },
-  { src: '/images/images/projeto/paschoal.jpg', alt: 'Fotografia 3 da galeria do projeto GeoIF' },
+  { src: '/images/projeto/paschoal.jpg', alt: 'Fotografia 3 da galeria do projeto GeoIF' },
 ];
 
 const TEXTOS = {
