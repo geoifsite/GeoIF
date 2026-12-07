@@ -51,21 +51,21 @@ export const MEMBROS = [
   },
   {
     nome: "Maísa Cisz Lorenzini",
-    funcao: "Bolsista",
+    funcao: "Voluntária",
     foto: "../../public/images/membros/maisa.jpeg",
     apresentacao: "Responável pela pesquisa, catalogação e documentação das amostras.",
     formacao: "Estudante de Informática no IFPR."
   },
   {
     nome: "Nicoly Martinhão Barbosa",
-    funcao: "Bolsista",
+    funcao: "Voluntária",
     foto: "../../public/images/membros/nicoly.jpeg",
     apresentacao: "Responável pela pesquisa, catalogação e documentação das amostras.",
     formacao: "Estudante de Informática no IFPR."
   },
   {
     nome: "Murilo da Silva Ferreira",
-    funcao: "Bolsista",
+    funcao: "Voluntário",
     foto: "../../public/images/membros/murilo.png",
     apresentacao: "Responável pela pesquisa, catalogação e documentação das amostras.",
     formacao: "Estudante de Agropecuária no IFPR."

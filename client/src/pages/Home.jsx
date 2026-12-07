@@ -129,23 +129,6 @@ export default function Home() {
           </ul>
         </div>
       </section>
-
-      {/* Destaques */}
-      <section className="section border-t border-line" aria-labelledby="destaques-titulo">
-        <div className="container-page">
-          <p className="eyebrow">Destaques</p>
-          <h2 id="destaques-titulo" className="mt-3 text-3xl font-semibold sm:text-4xl">Principais destaques do projeto</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="rounded-xl border border-dashed border-line bg-raised/40 p-6" role="note">
-                <div className="h-3 w-1/3 rounded bg-line/70" aria-hidden="true" />
-                <div className="mt-4 space-y-2" aria-hidden="true"><div className="h-3 w-full rounded bg-line/70" /><div className="h-3 w-4/5 rounded bg-line/70" /></div>
-                <p className="mt-4 text-sm font-medium text-soft">Espaço reservado para um destaque.</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }
