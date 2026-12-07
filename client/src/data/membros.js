@@ -4,7 +4,7 @@ export const MEMBROS = [
   {
     nome: "Jhones Donizetti Mendes",
     funcao: "Coordenador do projeto",
-    foto: "/images/membros/jhones.png",
+    foto: "../../images/membros/jhones.png",
     apresentacao: "Responsável pela coordenação e organização das atividades do projeto GeoIF.",
     formacao: "Professor do Instituto Federal do Paraná."
   },
